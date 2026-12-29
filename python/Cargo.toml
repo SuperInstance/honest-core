@@ -1,0 +1,15 @@
+[package]
+name = "honest-core-py"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Python bindings for honest-core (built with maturin, published to PyPI as honest-core)"
+license = "MIT"
+
+[lib]
+name = "honest_core"
+crate-type = ["cdylib"]
+
+[dependencies]
+honest-core = { path = ".." }
+pyo3 = { version = "0.30", features = ["extension-module", "abi3-py39"] }

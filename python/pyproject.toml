@@ -1,0 +1,27 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "honest-core"
+version = "0.1.0"
+description = "Shared studs for honest building blocks: one verdict and refusal vocabulary, typed certificates, provenance labels and a SHA-256 record chain whose verifier names the first bad record. Rust core, Python wheel."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "SuperInstance (Casey DiGennaro)" }]
+keywords = ["certificate", "verdict", "hash-chain", "audit", "provenance"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Rust",
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://github.com/SuperInstance/honest-core"
+Repository = "https://github.com/SuperInstance/honest-core"
+
+[tool.maturin]
+module-name = "honest_core"
+features = ["pyo3/extension-module"]
