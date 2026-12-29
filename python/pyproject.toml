@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "honest-core"
-version = "0.1.0"
+version = "0.1.1"
 description = "Shared studs for honest building blocks: one verdict and refusal vocabulary, typed certificates, provenance labels and a SHA-256 record chain whose verifier names the first bad record. Rust core, Python wheel."
 readme = "README.md"
 requires-python = ">=3.9"
