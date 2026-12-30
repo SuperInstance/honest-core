@@ -44,6 +44,7 @@ extern crate std;
 
 pub mod cert;
 pub mod chain;
+pub mod locus;
 pub mod place;
 pub mod provenance;
 pub mod sha256;
@@ -55,6 +56,7 @@ pub use chain::{
     flip_campaign, genesis_head, next_head, Anchor, CampaignMiss, Chain, Fault, FaultKind, Outcome,
     Row, Sink, Verifier,
 };
+pub use locus::{CertRow, WhereMeasured};
 pub use place::{visible_to, Act, Address, Autonomy, BadAddress, HeldBy, Visibility};
 pub use provenance::{Claim, Provenance};
 pub use sha256::{Digest, Sha256};
