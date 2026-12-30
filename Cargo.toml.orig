@@ -1,0 +1,26 @@
+[package]
+name = "honest-core"
+version = "0.1.2"
+edition = "2021"
+rust-version = "1.70"
+license = "MIT"
+description = "Shared studs for honest building blocks: per-clock stamps that never compare across clocks, typed certificates that are never summed, a closed refusal vocabulary, and a domain-separated SHA-256 record chain whose verifier names the first bad record. no_std, zero dependencies."
+readme = "README.md"
+repository = "https://github.com/SuperInstance/honest-core"
+documentation = "https://docs.rs/honest-core"
+keywords = ["certificate", "verdict", "hash-chain", "no-std", "audit"]
+categories = ["no-std", "no-std::no-alloc", "cryptography", "algorithms"]
+include = ["src/**", "examples/**", "tests/**", "README.md", "SPEC.md", "CHANGELOG.md", "LICENSE"]
+
+[features]
+default = []
+# implements std::error::Error for the error types
+std = []
+
+[dependencies]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[profile.test]
+opt-level = 2
