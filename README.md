@@ -1,7 +1,7 @@
 # honest-core
 
 The shared studs of a family of small building blocks. Each block is useful
-alone; blocks mesh because they agree on seven things, all defined here:
+alone; blocks mesh because they agree on eight things, all defined here:
 
 | Stud | Types | The rule it carries |
 |---|---|---|
@@ -12,9 +12,13 @@ alone; blocks mesh because they agree on seven things, all defined here:
 | places | `Address`, `Visibility`, `Autonomy`, `HeldBy` | Rooms are addresses; talk stays in the room it was said in (W1); an NPC's rung on the fixture-shopkeeper-guard-tutor-officer ladder says what it may start (`REFUSE-RUNG` otherwise); a seat says who holds it. |
 | records | `Chain`, `Row`, `Anchor` | Every row lands on one domain-separated SHA-256 chain. |
 | checking | `Verifier`, `flip_campaign` | A verifier trusts only the anchor, recomputes everything else, and names the first bad record. One flipped bit is reported at the record that holds it. |
+| evidence | `EvidenceCert`, `RoundingPolicy`, `Commitment` | The reserved `Cert` kind `"evidence"` gets its producer (optional feature `fleet-evidence`, off by default): e-values as exact-rational bounds, validity claims gated by the guard-order lemma (nearest/up rounding never claimable), and plato-room-style sha256(salt ‖ cert) commit-before-reveal. |
 
 `no_std`, no allocation, no dependencies, MSRV 1.70. Feature `std` adds
-`std::error::Error` impls.
+`std::error::Error` impls. Feature `fleet-evidence` (off by default) wires
+the published `fleet-evidence 0.1` crate as the evidence-cert producer —
+see `docs/verdict-map.md` for the mapping and the claim boundaries; the
+core stays `no_std`/zero-dep with no features on.
 
 ## Example
 

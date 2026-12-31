@@ -44,6 +44,7 @@ extern crate std;
 
 pub mod cert;
 pub mod chain;
+pub mod evidence;
 pub mod locus;
 pub mod place;
 pub mod provenance;
@@ -52,6 +53,10 @@ pub mod time;
 pub mod verdict;
 
 pub use cert::{Cert, ComposeError, Rule, Value};
+pub use evidence::{
+    Commitment, EvidenceCert, RoundingPolicy, EVIDENCE_KIND, EVIDENCE_UNIT, FORBIDDEN_CLAIMS,
+    GUARDED_VALIDITY_CLAIMS, value_from_f64_exact,
+};
 pub use chain::{
     flip_campaign, genesis_head, next_head, Anchor, CampaignMiss, Chain, Fault, FaultKind, Outcome,
     Row, Sink, Verifier,

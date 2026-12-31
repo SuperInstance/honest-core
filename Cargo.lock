@@ -3,5 +3,14 @@
 version = 3
 
 [[package]]
+name = "fleet-evidence"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a9cb9f4f58556ceeb4ce7b8a5910b37f3e9ba6956deabbf3b2f69acc02b790a0"
+
+[[package]]
 name = "honest-core"
 version = "0.1.2"
+dependencies = [
+ "fleet-evidence",
+]
