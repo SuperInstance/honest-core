@@ -31,6 +31,10 @@ std = []
 name = "honest_core"
 path = "src/lib.rs"
 
+[[example]]
+name = "proving_ground"
+path = "examples/proving_ground.rs"
+
 [[test]]
 name = "ledger_contract_v0"
 path = "tests/ledger_contract_v0.rs"
