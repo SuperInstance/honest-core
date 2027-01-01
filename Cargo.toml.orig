@@ -16,8 +16,12 @@ include = ["src/**", "examples/**", "tests/**", "README.md", "SPEC.md", "CHANGEL
 default = []
 # implements std::error::Error for the error types
 std = []
+# evidence-level certificates fed by the published fleet-evidence crate
+# (MIT, zero-dep). Off by default: the core stays no_std, zero-dep.
+fleet-evidence = ["dep:fleet-evidence", "std"]
 
 [dependencies]
+fleet-evidence = { version = "0.1", optional = true }
 
 [package.metadata.docs.rs]
 all-features = true
