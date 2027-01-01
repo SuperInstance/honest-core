@@ -1,7 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.1.6 (2027-01-01)
 
+Docs-only release; no code change from 0.1.5.
+
+- Docs: the README, which is also the crate's front page on docs.rs and crates.io,
+  now explains the math behind the crate from the intuition to the exact statements,
+  with figures, references, runnable examples and the numbers those examples print.
 - Docs: the crate-level docs in `src/lib.rs` said the blocks "agree on five
   things" and then listed seven studs (time, bounds, decisions, provenance,
   places, records, checking). They now say seven, as the README does. No code
