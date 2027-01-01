@@ -55,6 +55,34 @@ never change meaning once published.
 Only `Accept` is an acceptance. `Inconclusive` and `CouldNotLook` are
 never reported as either a pass or a fail.
 
+`Verdict` stays these four variants. It is not `#[non_exhaustive]`.
+Published consumers match it exhaustively, so a fifth variant is not
+added here.
+
+### 3a. Partial admission
+
+`Admission` is the additive layer for a decision that may be partial:
+
+| Variant | Code |
+|---|---|
+| `Decided(verdict)` | the verdict's published code |
+| `PartiallyAdmitted { admitted, refused, why }` | `PARTIALLY-ADMITTED` |
+
+A partial admission names the admitted portion (`Cert`), the refused
+portion (`Cert`), and the refusal kind of the refused portion. It is
+never an acceptance: `accepted()` is false, `as_verdict()` is `None`,
+and the code is not `ACCEPT` and not only the refusal code.
+
+A clean partial requires non-empty kinds and units, both bounds strictly
+greater than zero, and two certificates that are not equal. `verify`
+re-checks those conditions. A claimed code of `ACCEPT` on a partial
+admission is refused. There is no conversion that collapses a partial
+admission into `Verdict::Accept` or into a bare `Verdict::Refuse`.
+
+This layer does not change the meaning of any published `Verdict` code.
+It does not put evidence on `Accept`, and it does not add a drift code
+distinct from `CouldNotLook`.
+
 ## 4. Provenance
 
 `DRAWN < SIMULATED < SHADOWED < REAL` (least to most real). `weakest(a, b) =

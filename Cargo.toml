@@ -13,7 +13,7 @@
 edition = "2021"
 rust-version = "1.70"
 name = "honest-core"
-version = "0.1.2"
+version = "0.1.3"
 build = false
 include = [
     "src/**",
@@ -23,6 +23,8 @@ include = [
     "SPEC.md",
     "CHANGELOG.md",
     "LICENSE",
+    "RESULTS.md",
+    "PRE-REGISTRATION.md",
 ]
 autolib = false
 autobins = false
@@ -54,7 +56,6 @@ all-features = true
 [features]
 default = []
 std = []
-fleet-evidence = ["dep:fleet-evidence", "std"]
 
 [lib]
 name = "honest_core"
@@ -69,6 +70,10 @@ name = "locus"
 path = "tests/locus.rs"
 
 [[test]]
+name = "partial"
+path = "tests/partial.rs"
+
+[[test]]
 name = "place"
 path = "tests/place.rs"
 
@@ -80,20 +85,7 @@ path = "tests/sha256.rs"
 name = "vocabulary"
 path = "tests/vocabulary.rs"
 
-[[test]]
-name = "evidence"
-path = "tests/evidence.rs"
-
-[[test]]
-name = "fleet_evidence_bridge"
-path = "tests/fleet_evidence_bridge.rs"
-required-features = ["fleet-evidence"]
-
 [dependencies]
-
-[dependencies.fleet-evidence]
-version = "0.1"
-optional = true
 
 [profile.test]
 opt-level = 2
