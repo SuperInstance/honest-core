@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.4 (2027-01-01)
+
+Prose/metadata hygiene patch; no code change. Corrects the shipped
+RESULTS "Not published" present-tense claim (0.1.3 was root-gated and
+published on crates.io 2027-01-01) and adds the `homepage` field flagged
+by the estate hygiene sweep. All 0.1.3 APIs, wire codes, and goldens
+unchanged.
+
 ## 0.1.3 (2027-01-01)
 
 Additive: a partially-admitted verdict. `Verdict` and its four published

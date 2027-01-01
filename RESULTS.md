@@ -96,7 +96,8 @@ same pin: honest-core Python bindings (path), engine-drift
 
 Most caret pins (`^0.1.1`, `^0.1.2`) would resolve 0.1.3 if it were
 published. Exact pins `=0.1.2` and `=0.1.1` would not. This candidate
-is not published.
+was subsequently root-gated and published as 0.1.3 on crates.io
+(2027-01-01).
 
 Re-gate against this tree, with `[patch.crates-io]` pointing at the
 candidate:
@@ -118,7 +119,9 @@ budget-meter.
 
 ## Limits
 
-- Not published.
+- Publication: this run did not publish; root gated and published 0.1.3
+  on crates.io (2027-01-01). 0.1.4 is a prose/metadata hygiene patch
+  (this correction + homepage field); no code change.
 - U3 is open: `Accept` still cannot carry evidence, and there is still
   no drift code distinct from `CouldNotLook`. claim-binder stays gated
   on U1 and U3.
