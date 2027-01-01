@@ -2,7 +2,7 @@
 //!
 //! The shared studs of a family of small building blocks (`e-fixed`,
 //! `honest-silence`, `actor-clocks`, and the ones not built yet). Each block
-//! is useful alone; they mesh because they agree on five things:
+//! is useful alone; they mesh because they agree on seven things:
 //!
 //! | Stud | Type | Rule it carries |
 //! |---|---|---|

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Docs: the crate-level docs in `src/lib.rs` said the blocks "agree on five
+  things" and then listed seven studs (time, bounds, decisions, provenance,
+  places, records, checking). They now say seven, as the README does. No code
+  change.
+
 ## 0.1.4 (2027-01-01)
 
 Prose/metadata hygiene patch; no code change. Corrects the shipped
