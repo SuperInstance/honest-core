@@ -24,8 +24,13 @@ fn fixture_evalue() -> EValue {
 fn evalue_fixture_becomes_an_exact_evidence_cert() {
     let e = fixture_evalue();
     assert!(e.value() > 1.0); // some evidence for > 0.5
-    let c = evalue_cert(&e, "fixture/mean-test", Provenance::Shadowed, RoundingPolicy::Identity)
-        .expect("fixture magnitude is exactly statable");
+    let c = evalue_cert(
+        &e,
+        "fixture/mean-test",
+        Provenance::Shadowed,
+        RoundingPolicy::Identity,
+    )
+    .expect("fixture magnitude is exactly statable");
     assert_eq!(c.cert.kind, "evidence");
     assert_eq!(c.cert.unit, "evalue");
     // exact, not rounded: the rational reads back as the same f64
@@ -57,7 +62,10 @@ fn guarded_cert_stamps_the_lemma_rule() {
     // value exactly (no further rounding).
     assert!((c.bound().to_f64() - 0.01).abs() < 1e-15);
     let g = EValue::new(0.0).unwrap().guarded(0.01).unwrap();
-    assert_eq!(c.bound(), honest_core::value_from_f64_exact(g.value()).unwrap());
+    assert_eq!(
+        c.bound(),
+        honest_core::value_from_f64_exact(g.value()).unwrap()
+    );
     assert_eq!(c.provenance, Provenance::Simulated);
     assert!(c.policy.validity_supported());
     // a bad eps is refused by the published crate, not silently clamped
@@ -73,9 +81,15 @@ fn verdict_map_matches_the_j3_table() {
     );
     let mut mon = Monitor::new(0.05).unwrap();
     mon.observe(EValue::new(3.0).unwrap());
-    assert_eq!(verdict_from_monitor(mon.observe(EValue::new(25.0).unwrap())), Verdict::Accept);
+    assert_eq!(
+        verdict_from_monitor(mon.observe(EValue::new(25.0).unwrap())),
+        Verdict::Accept
+    );
     // latched rejection stays accept
-    assert_eq!(verdict_from_monitor(mon.observe(EValue::new(0.5).unwrap())), Verdict::Accept);
+    assert_eq!(
+        verdict_from_monitor(mon.observe(EValue::new(0.5).unwrap())),
+        Verdict::Accept
+    );
     // one-step evidence verdict: 25 >= 1/0.05 accepts; 3 < 20 refuses with
     // the certificate that shows the shortfall
     let big = EValue::new(25.0).unwrap();
@@ -111,7 +125,11 @@ fn guarded_evalues_seal_and_reveal() {
 // tiny local alias keeps the test readable
 struct EvidenceReveal;
 impl EvidenceReveal {
-    fn check(sealed: &honest_core::EvidenceCert, salt: &[u8; 32], base: &honest_core::EvidenceCert) -> bool {
+    fn check(
+        sealed: &honest_core::EvidenceCert,
+        salt: &[u8; 32],
+        base: &honest_core::EvidenceCert,
+    ) -> bool {
         honest_core::EvidenceCert::reveal_matches(sealed, salt, base)
     }
 }

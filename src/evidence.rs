@@ -75,8 +75,7 @@ pub enum RoundingPolicy {
 
 impl RoundingPolicy {
     /// All policies.
-    pub const ALL: [RoundingPolicy; 4] =
-        [Self::Identity, Self::Down, Self::NearestEven, Self::Up];
+    pub const ALL: [RoundingPolicy; 4] = [Self::Identity, Self::Down, Self::NearestEven, Self::Up];
 
     /// Stable wire code used in the canonical encoding.
     pub const fn code(self) -> &'static str {

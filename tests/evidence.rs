@@ -4,9 +4,7 @@
 //! guard-order-lemma-proof.md).
 
 use honest_core::evidence::{value_from_f64_exact, Commitment, EVIDENCE_KIND};
-use honest_core::{
-    Chain, EvidenceCert, Outcome, Provenance, RoundingPolicy, Verifier, Value,
-};
+use honest_core::{Chain, EvidenceCert, Outcome, Provenance, RoundingPolicy, Value, Verifier};
 
 fn cert(bound: f64, policy: RoundingPolicy) -> EvidenceCert {
     EvidenceCert::new(
