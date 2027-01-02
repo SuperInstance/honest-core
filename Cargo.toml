@@ -1,6 +1,6 @@
 [package]
 name = "honest-core"
-version = "0.1.5"
+version = "0.1.6"
 edition = "2021"
 rust-version = "1.70"
 description = "Shared studs for honest building blocks: per-clock stamps that never compare across clocks, typed certificates that are never summed, a closed refusal vocabulary, and a domain-separated SHA-256 record chain whose verifier names the first bad record. no_std, zero dependencies."
